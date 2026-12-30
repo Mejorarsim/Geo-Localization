@@ -1,115 +1,74 @@
 # Geo-Localization Analysis of Tweets
 
-This project analyzes the spatial distribution of tweets in London using a geo-tagged dataset. It implements a newsworthiness scoring mechanism to filter and examine tweets for their relevance. The project includes data preprocessing, grid-based spatial analysis, and the application of a newsworthiness scoring model to geo-tagged tweets.
-
-## Table of Contents
-
-- [Overview](#overview)
-- [Dataset](#dataset)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Methods](#methods)
-- [Discussion](#discussion)
-- [Contributing](#contributing)
-- [License](#license)
+This project analyses the spatial distribution of tweets in London using a geo-tagged dataset. It organises tweets into a grid, builds a newsworthiness score from reference sets of high and low quality tweets, and applies that score to the geo-tagged data.
 
 ## Overview
 
-This project:
-1. **Organizes tweets into 1km x 1km grids in London**.
-2. **Develops a newsworthiness scoring method** based on high-quality, low-quality, and background tweets.
-3. **Analyzes geo-tagged data using the newsworthiness scores** to assess the spatial distribution of newsworthy tweets.
+The notebook does three things:
+
+1. **Organises tweets into 1 km x 1 km grid cells across London.**
+2. **Builds a newsworthiness scoring method** from high quality, low quality and background tweets.
+3. **Scores the geo-tagged tweets** and examines how newsworthy tweets are spread across the city.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `Web_Science.ipynb` | The full analysis |
+| `Geo Localization Analysis.mp4` | A short walkthrough of the project |
 
 ## Dataset
 
-The dataset comprises geo-tagged tweets from London, organized into several JSON files. It includes separate datasets for background tweets and for high and low-quality tweets used for the newsworthiness model.
+The dataset is not included in this repository. The notebook expects these JSON files in its data folder:
 
 - **Geo-tagged tweets:** `geoLondonSep2022_*.json`
 - **Background tweets:** `bgQuality.json`
-- **High-quality tweets:** `highQuality.json`
-- **Low-quality tweets:** `lowQuality.json`
+- **High quality tweets:** `highQuality.json`
+- **Low quality tweets:** `lowQuality.json`
 
 ## Installation
 
-To run this project, you need to install the required Python libraries:
-
 ```bash
-pip install -r requirements.txt
-```
-
-**`requirements.txt`**:
-```
-nltk
-geopandas
-matplotlib
-numpy
-pandas
-seaborn
-shapely
+pip install nltk geopandas matplotlib numpy pandas seaborn shapely jupyter
 ```
 
 ## Usage
 
-1. **Navigate to the data directory** containing the JSON files.
-   ```bash
-   %cd C:\Users\Simran\Desktop\neccchv\Simran\data\datajson
-   ```
+1. Place the JSON files in a folder and set the data path at the top of the notebook to that folder.
+2. Open `Web_Science.ipynb` in Jupyter and run the cells in order.
 
-2. **Run the main script**:
-   ```python
-   python geo_localization_analysis.py
-   ```
+The notebook will:
 
-This script will:
-- Combine and preprocess tweet data.
-- Calculate tweet density in 1km x 1km grids.
-- Apply newsworthiness scoring to the tweets.
-- Visualize the results.
+- Combine and preprocess the tweet data
+- Calculate tweet density in 1 km x 1 km grid cells
+- Apply newsworthiness scoring to the tweets
+- Plot the results
 
 ## Methods
 
-### 1. Grid-Based Spatial Analysis
+### 1. Grid based spatial analysis
 
-- **Compute Haversine Distance:** Calculate the distance between two geo-locations.
-- **Grid Dimensions:** Determine the number of rows and columns for the grid covering the London area.
-- **Tweet Distribution:** Count the number of tweets in each grid cell.
+- **Haversine distance:** calculates the distance between two locations.
+- **Grid dimensions:** works out the number of rows and columns needed to cover London.
+- **Tweet distribution:** counts the tweets in each grid cell.
 
-### 2. Newsworthiness Scoring
+### 2. Newsworthiness scoring
 
-- **Data Preprocessing:** Tokenize and remove stopwords from tweets.
-- **Term Frequency Calculation:** Compute term and document frequencies.
-- **Likelihood Ratios:** Calculate likelihood ratios for terms based on term frequencies in high-quality, low-quality, and background tweets.
-- **Scoring Tweets:** Assign newsworthiness scores to tweets based on term likelihood ratios.
+- **Preprocessing:** tokenises tweets and removes stopwords.
+- **Term frequencies:** computes term and document frequencies.
+- **Likelihood ratios:** compares how often each term appears in high quality, low quality and background tweets.
+- **Scoring:** assigns each tweet a newsworthiness score from the likelihood ratios of its terms.
 
-### 3. Analysis and Visualization
+### 3. Analysis and visualisation
 
-- **Distribution Visualization:** Create histograms and heatmaps to visualize tweet distribution and newsworthiness scores.
-- **Statistical Analysis:** Compute and visualize statistics of tweet distribution across grid cells.
-
-### Visualizations
-
-- **Distribution of Tweets in Grid Cells:** 
-  ![Tweets Distribution](figures/tweet_distribution_histogram.png)
-- **Heatmap of Tweet Distribution:** 
-  ![Heatmap](figures/tweet_distribution_heatmap.png)
-- **Newsworthiness Score Distribution:** 
-  ![Newsworthiness Scores](figures/newsworthiness_scores_distribution.png)
+- **Distributions:** histograms and heatmaps of tweet counts and newsworthiness scores.
+- **Statistics:** summary statistics of tweet distribution across grid cells.
 
 ## Discussion
 
-- **Spatial Distribution:** The tweet density varies significantly across London, with certain areas having a higher concentration of tweets.
-- **Newsworthiness:** The newsworthiness score helps filter tweets, identifying those more relevant for analysis. The chosen threshold effectively separates high and low newsworthy tweets, with a reasonable balance between sensitivity and specificity.
+- **Spatial distribution:** tweet density varies significantly across London, with some areas far more concentrated than others.
+- **Newsworthiness:** the score helps filter tweets and identify those more relevant for analysis. The chosen threshold separates high and low newsworthy tweets with a reasonable balance between sensitivity and specificity.
 
-## Contributing
+## Author
 
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature-branch`).
-3. Commit your changes (`git commit -am 'Add new feature'`).
-4. Push to the branch (`git push origin feature-branch`).
-5. Create a new Pull Request.
-
-## License
-
-This project is licensed under my name - Simran Garg, GIT-https://github.com/Mejorarsim.
+Simran Garg, [github.com/Mejorarsim](https://github.com/Mejorarsim)
