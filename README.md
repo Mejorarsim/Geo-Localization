@@ -15,7 +15,7 @@ The notebook does three things:
 | File | Purpose |
 | --- | --- |
 | `Web_Science.ipynb` | The full analysis |
-| `Geo Localization Analysis.mp4` | A short walkthrough of the project |
+| `Geo Localization Analysis.mp4` | Project video |
 
 ## Dataset
 
@@ -34,7 +34,7 @@ pip install nltk geopandas matplotlib numpy pandas seaborn shapely jupyter
 
 ## Usage
 
-1. Place the JSON files in a folder and set the data path at the top of the notebook to that folder.
+1. Place the JSON files in a folder and point the notebook's data path at that folder.
 2. Open `Web_Science.ipynb` in Jupyter and run the cells in order.
 
 The notebook will:
